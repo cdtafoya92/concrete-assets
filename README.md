@@ -28,6 +28,17 @@ Name each photo after its slot number and put it in `img/`. A missing file shows
 Export as JPEG at quality 82-90, about 400-900 KB each. Crop to the shape first.
 Slot 01 is also the preview image when the link is shared in a text message or on social media.
 
+## Text + image blocks
+
+Two example blocks are on the page: "The Process" (image left) and "Commissions" (image right).
+Each one is a `<section class="story">` in `index.html`. Edit the words directly in that section.
+
+- **Photo:** set `data-src` on the block's image, for example `img/story-1.jpg`. Shape: 4:5 portrait, about 1600 px on the long side.
+- **Text on the left instead:** use `class="story flip"`.
+- **Add another block:** copy a whole `<section class="story"> ... </section>`, paste it between any two photo blocks, then change its text and `data-src`.
+- **Remove a block:** delete its whole section.
+- On phones the photo always sits above the text.
+
 ## Editing name and email
 
 Open `index.html`, find `const SITE` near the bottom, and change `name` and `email`.

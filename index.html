@@ -54,6 +54,21 @@
   .ovB .back{width:74%;aspect-ratio:3/2;margin-left:auto}
   .ovB .front{position:absolute;width:36%;aspect-ratio:4/5;left:7%;top:0;outline:12px solid var(--bg)}
 
+  /* ---------- TEXT + IMAGE BLOCK ----------
+     Copy a whole <section class="story"> ... </section> to add another.
+     Add "flip" (class="story flip") to put the text on the left. */
+  .story{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,6vw,96px);align-items:center;
+         margin:calc(var(--gap) * 2.5) auto;padding:0 var(--edge)}
+  .story.flip{grid-template-columns:1fr 1.15fr}
+  .story.flip .story-img{order:2}
+  .story-img{aspect-ratio:4/5}
+  .story-text{max-width:440px}
+  .story.flip .story-text{justify-self:end}
+  .story-text .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  .story-text h2{font-size:clamp(26px,3.2vw,44px);font-weight:300;line-height:1.15;letter-spacing:-.01em;margin-bottom:22px}
+  .story-text p{font-size:15px;line-height:1.75;color:#444;margin-bottom:14px}
+  .story-text .more{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
   .foot{text-align:center;padding:90px 24px 70px;border-top:1px solid #e6e6e6;margin-top:60px}
   .foot .name{font-size:22px}
   .foot a{display:inline-block;margin-top:14px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -68,6 +83,9 @@
     .bar small{display:none}
     .ovB .back{width:90%}
     .ovB .front{width:48%;left:var(--edge)}
+    .story{grid-template-columns:1fr;gap:28px}
+    .story.flip .story-img{order:0}
+    .story-text,.story.flip .story-text{max-width:none;justify-self:start}
   }
 </style>
 </head>
@@ -87,6 +105,17 @@
   <div class="slot front" data-n="5" data-shape="Square 1:1 · 1400 px"></div>
 </div>
 
+<!-- TEXT + IMAGE BLOCK (image left). Edit the words directly; photo goes in img/story-1.jpg -->
+<section class="story">
+  <div class="slot story-img" data-src="img/story-1.jpg" data-shape="Portrait 4:5 · 1600 px"></div>
+  <div class="story-text">
+    <div class="kicker">The Process</div>
+    <h2>Cast by hand in El Paso</h2>
+    <p>Each planter begins as a form I design and refine by hand, then cast in a custom mold and cured slowly for strength.</p>
+    <p>Every piece carries small variations in surface and tone, so no two are exactly alike.</p>
+  </div>
+</section>
+
 <div class="block full"><div class="slot r-wide" data-n="6" data-shape="Panorama 21:9 · 2400 px"></div></div>
 
 <div class="block pair">
@@ -98,6 +127,17 @@
   <div class="slot back"  data-n="9"  data-shape="Landscape 3:2 · 2400 px"></div>
   <div class="slot front" data-n="10" data-shape="Portrait 4:5 · 1400 px"></div>
 </div>
+
+<!-- TEXT + IMAGE BLOCK, flipped (text left). Photo goes in img/story-2.jpg -->
+<section class="story flip">
+  <div class="slot story-img" data-src="img/story-2.jpg" data-shape="Portrait 4:5 · 1600 px"></div>
+  <div class="story-text">
+    <div class="kicker">Commissions</div>
+    <h2>Large pieces, made to order</h2>
+    <p>Statement planters for entryways, courtyards and patios are made in limited numbers. Tell me about your space and I'll follow up with options and a quote.</p>
+    <a class="more js-mail" target="_blank">Request a quote</a>
+  </div>
+</section>
 
 <div class="block full"><div class="slot r-hero" data-n="11" data-shape="Wide 16:9 · 2400 px"></div></div>
 
@@ -132,11 +172,13 @@ document.getElementById("nm1").textContent = SITE.name;
 document.getElementById("nm2").textContent = SITE.name;
 const m = document.getElementById("mail");
 m.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Planter inquiry");
+document.querySelectorAll(".js-mail").forEach(a =>
+  a.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Commission inquiry"));
 
 const label = (el, i) =>
   el.innerHTML = `<div class="label"><b>${i + 1}</b>${el.dataset.shape}</div>`;
 
-document.querySelectorAll(".slot").forEach((el, i) => {
+document.querySelectorAll(".slot:not([data-src])").forEach((el, i) => {
   const url = PHOTOS[i];
   if (!url) return label(el, i);
   const img = new Image();
@@ -146,6 +188,16 @@ document.querySelectorAll(".slot").forEach((el, i) => {
   img.onload = () => img.classList.add("loaded");
   img.onerror = () => label(el, i);
   img.src = url;
+  el.appendChild(img);
+});
+/* photos inside text blocks: path comes from the block's data-src */
+document.querySelectorAll(".slot[data-src]").forEach(el => {
+  const img = new Image();
+  img.alt = SITE.name + " concrete planter";
+  img.loading = "lazy";
+  img.onload = () => img.classList.add("loaded");
+  img.onerror = () => el.innerHTML = `<div class="label">${el.dataset.shape}</div>`;
+  img.src = el.dataset.src;
   el.appendChild(img);
 });
 document.title = SITE.name + " | Handcast Concrete Planters, El Paso";
