@@ -9,10 +9,27 @@
 <meta property="og:description" content="Handcast concrete planters, designed and made in small batches in El Paso, Texas.">
 <meta property="og:image" content="img/01.jpg">
 <meta property="og:type" content="website">
+<link rel="preload" href="fonts/vg5000/VG5000-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+  /* VG5000 by Justin Bihan / Velvetyne Type Foundry, SIL Open Font License 1.1 (fonts/vg5000/LICENSE.txt) */
+  @font-face{
+    font-family:"VG5000";
+    src:url("fonts/vg5000/VG5000-Regular.woff2") format("woff2"),
+        url("fonts/vg5000/VG5000-Regular.otf") format("opentype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+  /* Display font: add or remove selectors here to choose which elements use VG5000.
+     Any element can also opt in with class="font-display". */
+  .name, .story-text h2, .font-display{
+    font-family:"VG5000", "Inter Tight", Helvetica, Arial, sans-serif;
+    font-weight:400;
+  }
+
   :root{ --bg:#ffffff; --ink:#111111; --muted:#777777; --gap:clamp(20px, 4vw, 56px); --edge:clamp(12px, 3vw, 40px); }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:400;font-size:13px;letter-spacing:.01em}
@@ -21,7 +38,7 @@
      "height of the embed box", which would make photos thousands of pixels tall. */
 
   .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #e6e6e6;margin-bottom:12px}
-  .name{font-size:18px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+  .name{font-size:18px;font-weight:400;letter-spacing:.32em;text-transform:uppercase}
   .bar small{font-size:12px;letter-spacing:.04em;color:var(--muted)}
 
   /* photo slot */
@@ -65,7 +82,7 @@
   .story-text{max-width:440px}
   .story.flip .story-text{justify-self:end}
   .story-text .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
-  .story-text h2{font-size:clamp(26px,3.2vw,44px);font-weight:300;line-height:1.15;letter-spacing:-.01em;margin-bottom:22px}
+  .story-text h2{font-size:clamp(26px,3.2vw,44px);font-weight:400;line-height:1.15;letter-spacing:0;margin-bottom:22px}
   .story-text p{font-size:15px;line-height:1.75;color:#444;margin-bottom:14px}
   .story-text .more{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 

@@ -39,6 +39,18 @@ Each one is a `<section class="story">` in `index.html`. Edit the words directly
 - **Remove a block:** delete its whole section.
 - On phones the photo always sits above the text.
 
+## Display font (VG5000)
+
+The studio name and the text-block headings use VG5000 by Justin Bihan (Velvetyne Type Foundry), under the SIL Open Font License. Files and license are in `fonts/vg5000/`.
+
+To choose which elements use it, edit the selector list near the top of the `<style>` section:
+
+```css
+.name, .story-text h2, .font-display{ font-family:"VG5000", ... }
+```
+
+Add or remove selectors there, or add `class="font-display"` to any single element.
+
 ## Editing name and email
 
 Open `index.html`, find `const SITE` near the bottom, and change `name` and `email`.
